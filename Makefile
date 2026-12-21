@@ -9,6 +9,9 @@ BUILD = build
 SRC = src
 ISO = iso
 
+C_SOURCES = $(shell find $(SRC) -type f -name '*.c')
+C_OBJECTS = $(patsubst $(SRC)/%.c,$(BUILD)/%.o,$(C_SOURCES))
+
 CFLAGS = -std=gnu11 -ffreestanding -fno-pie \
 		 -Iinclude \
          -fno-stack-protector -fno-builtin \
@@ -28,17 +31,14 @@ $(BUILD):
 $(BUILD)/boot.o: $(SRC)/boot.asm | $(BUILD)
 	$(NASM) -f elf32 $< -o $@
 
-$(BUILD)/kernel.o: $(SRC)/kernel.c | $(BUILD)
-	$(CC) -c $< -o $@ $(CFLAGS)
-	
-$(BUILD)/vga.o: $(SRC)/drivers/vga.c | $(BUILD)
+$(BUILD)/%.o: $(SRC)/%.c
+	mkdir -p $(@D)
 	$(CC) -c $< -o $@ $(CFLAGS)
 
-$(BUILD)/freezeos.elf: $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/vga.o $(SRC)/linker.ld
+$(BUILD)/freezeos.elf: $(BUILD)/boot.o $(C_OBJECTS) $(SRC)/linker.ld
 	$(CC) $(LDFLAGS) -o $@ \
 		$(BUILD)/boot.o \
-		$(BUILD)/kernel.o \
-		$(BUILD)/vga.o \
+		$(C_OBJECTS) \
 		-lgcc
 
 check: $(BUILD)/freezeos.elf

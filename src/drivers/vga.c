@@ -52,3 +52,15 @@ void vga_write(const char *text) {
         vga_putc(text[i]);
     }
 }
+
+void vga_backspace(void) {
+    if (column > 0) { column--; }
+    else if (row > 0) {
+        row--;
+        column = VGA_WIDTH - 1;
+    } else { return; }
+
+    unsigned int index = row * VGA_WIDTH + column;
+
+    video[index] = (unsigned short)((color << 8) | ' ');
+}
