@@ -1,0 +1,16 @@
+# Build artifacts
+/build/
+/iso/boot/freezeos.elf
+/iso/boot/grub/eltorito.img
+
+# Temporary files
+*.o
+*.elf
+*.map
+*.iso
+
+# Editor settings
+.vscode/
+
+# Tools
+/tools/

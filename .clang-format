@@ -1,0 +1,24 @@
+# Базовый стиль с отступами в 4 пробела
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# 1. Фигурные скобки и переносы (стиль K&R / Attach)
+# В вашем коде из первого сообщения скобка функции была на новой строке (Allman).
+# Если хотите строго K&R (как в вашем .editorconfig), используйте Attach:
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# 2. Пробелы
+SpaceAfterCStyleCast: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInCStyleCastParentheses: false
+SpacesInParentheses: false
+
+# Выравнивание указателей (char *video)
+PointerAlignment: Right
