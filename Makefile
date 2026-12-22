@@ -12,12 +12,12 @@ ISO = iso
 C_SOURCES = $(shell find $(SRC) -type f -name '*.c')
 C_OBJECTS = $(patsubst $(SRC)/%.c,$(BUILD)/%.o,$(C_SOURCES))
 
-CFLAGS = -std=gnu11 -ffreestanding -fno-pie \
+CFLAGS = -std=gnu11 -ffreestanding -fno-pie -g \
 		 -Iinclude \
          -fno-stack-protector -fno-builtin \
-         -m32 -O2 -Wall -Wextra
+         -m32 -O0 -g3 -Wall -Wextra
 
-LDFLAGS = -T $(SRC)/linker.ld -ffreestanding -fno-pie \
+LDFLAGS = -T $(SRC)/linker.ld -ffreestanding -fno-pie -g \
           -nostdlib -m32 -Wl,--build-id=none \
           -Wl,-Map=$(BUILD)/freezeos.map
 
@@ -58,11 +58,7 @@ iso: check
 
 run: iso
 	$(QEMU) -accel tcg -m 256M \
-		-cdrom $(BUILD)/freezeos.iso -boot d
+		-cdrom $(BUILD)/freezeos.iso -boot d -s -S
 
 clean:
-	rm -f $(BUILD)/boot.o
-	rm -f $(BUILD)/kernel.o
-	rm -f $(BUILD)/freezeos.elf
-	rm -f $(BUILD)/freezeos.map
-	rm -f $(BUILD)/freezeos.iso
+	rm -rf $(BUILD)

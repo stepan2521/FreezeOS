@@ -1,0 +1,11 @@
+CompileFlags:
+  Add:
+    - --target=i686-elf
+    - -ffreestanding
+    - -fno-builtin
+    - -fno-stack-protector
+    - -fno-pic
+    - -m32
+    - -Iinclude
+  Remove:
+    - -W*
