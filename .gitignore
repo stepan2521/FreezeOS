@@ -11,6 +11,8 @@
 
 # Editor settings
 .vscode/
+.vs/
+.idea/
 
 # Tools
 /tools/

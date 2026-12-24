@@ -1,18 +1,39 @@
-# Базовый стиль с отступами в 4 пробела
+
+# FreezeOS Coding Standard v2.0
+# C source code formatting rules.
+
 BasedOnStyle: LLVM
+
+# Language and standard
+Language: Cpp
+Standard: c++11
+
+# Indentation
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
+IndentCaseLabels: false
+IndentGotoLabels: false
+ContinuationIndentWidth: 4
 
-# 1. Фигурные скобки и переносы (стиль K&R / Attach)
-# В вашем коде из первого сообщения скобка функции была на новой строке (Allman).
-# Если хотите строго K&R (как в вашем .editorconfig), используйте Attach:
+# Line width
+ColumnLimit: 300
+
+# Braces and blocks
 BreakBeforeBraces: Attach
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
 AllowShortFunctionsOnASingleLine: None
-AllowShortIfStatementsOnASingleLine: Never
-AllowShortLoopsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: true
+AllowShortLambdasOnASingleLine: None
+AllowShortLoopsOnASingleLine: true
 
-# 2. Пробелы
+# Pointer and reference alignment
+PointerAlignment: Right
+DerivePointerAlignment: false
+
+# Spaces
 SpaceAfterCStyleCast: true
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeParens: ControlStatements
@@ -20,5 +41,41 @@ SpaceInEmptyParentheses: false
 SpacesInCStyleCastParentheses: false
 SpacesInParentheses: false
 
-# Выравнивание указателей (char *video)
-PointerAlignment: Right
+# Function declarations and calls
+BinPackArguments: false
+BinPackParameters: false
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+
+# Expressions
+AlignOperands: Align
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignConsecutiveMacros: None
+AlignTrailingComments: false
+
+# Includes
+SortIncludes: true
+IncludeBlocks: Regroup
+
+IncludeCategories:
+  - Regex: '^<.*>'
+    Priority: 1
+  - Regex: '^"freezeos/'
+    Priority: 2
+  - Regex: '^".*'
+    Priority: 3
+
+# Empty lines
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+# Preprocessor
+IndentPPDirectives: None
+
+# Miscellaneous
+ReflowComments: true
+SpaceAfterLogicalNot: false
+SpaceAfterTemplateKeyword: true
+UseCRLF: false

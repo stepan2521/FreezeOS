@@ -15,7 +15,7 @@ C_OBJECTS = $(patsubst $(SRC)/%.c,$(BUILD)/%.o,$(C_SOURCES))
 CFLAGS = -std=gnu11 -ffreestanding -fno-pie -g \
 		 -Iinclude \
          -fno-stack-protector -fno-builtin \
-         -m32 -O0 -g3 -Wall -Wextra
+         -m32 -O2 -Wall -Wextra
 
 LDFLAGS = -T $(SRC)/linker.ld -ffreestanding -fno-pie -g \
           -nostdlib -m32 -Wl,--build-id=none \

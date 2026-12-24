@@ -60,8 +60,7 @@ static void vga_scroll(void) {
     }
 
     for (unsigned int x = 0; x < VGA_WIDTH; x++) {
-        video[(VGA_HEIGHT - 1) * VGA_WIDTH + x] =
-            (unsigned short) ((color << 8) | ' ');
+        video[(VGA_HEIGHT - 1) * VGA_WIDTH + x] = (unsigned short) ((color << 8) | ' ');
     }
 
     row = VGA_HEIGHT - 1;
@@ -109,6 +108,21 @@ void vga_backspace(void) {
     unsigned int index = row * VGA_WIDTH + column;
 
     video[index] = (unsigned short) ((color << 8) | ' ');
+
+    vga_update_cursor();
+}
+
+unsigned short vga_get_cursor_position(void) {
+    return row * VGA_WIDTH + column;
+}
+
+void vga_set_cursor_position(unsigned short position) {
+    if (position >= VGA_WIDTH * VGA_HEIGHT) {
+        position = VGA_WIDTH * VGA_HEIGHT - 1;
+    }
+
+    row = position / VGA_WIDTH;
+    column = position % VGA_WIDTH;
 
     vga_update_cursor();
 }
